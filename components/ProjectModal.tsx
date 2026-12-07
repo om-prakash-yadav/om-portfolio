@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { jetbrainsMono } from "@/app/font";
 import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
-import Tilt from "react-parallax-tilt";
 import { techIconMap } from "./navPages/Projects";
 
 interface ProjectModalProps {
@@ -72,11 +71,9 @@ export default function ProjectModal({
       className="fixed inset-0 z-[1000] bg-black/50 backdrop-blur-sm flex items-center justify-center px-5 sm:px-4 py-8"
       onClick={onClose}
     >
-      <Tilt
-        tiltMaxAngleX={10}
-        tiltMaxAngleY={10}
-        glareEnable={false}
+      <div
         data-lenis-prevent
+        onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-5xl max-h-[90vh] rounded-xl overflow-y-auto overflow-x-hidden group transition-all duration-300 scrollbar-thin scrollbar-thumb-white/30 scrollbar-track-transparent"
         style={{
           ...(isDarkMode ? lightShadow : darkShadow),
@@ -193,7 +190,7 @@ export default function ProjectModal({
             </div>
           </div>
         </div>
-      </Tilt>
+      </div>
     </div>
   );
 }

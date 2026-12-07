@@ -1,6 +1,6 @@
 # 🚀 Om Prakash Yadav — Developer Portfolio
 
-Welcome to my portfolio website showcasing my journey as a Software Engineer and Frontend Specialist.
+Welcome to my portfolio website showcasing my journey as a Full-Stack AI Engineer.
 
 ![Portfolio Preview](./public/preview.png)
 
@@ -8,7 +8,7 @@ Welcome to my portfolio website showcasing my journey as a Software Engineer and
 
 ## 📌 About Me
 
-Hey, I'm **Om Prakash Yadav**, a Member of Technical Staff 2 (MTS 2) at **Tessell** based in Bangalore, India, building an AI-powered CloudOps desktop app with React, TypeScript, Tauri and Rust. Previously at Deloitte USI. I specialize in building modern web, desktop and mobile applications with React, Angular, and Flutter. I'm passionate about creating beautiful, functional interfaces and delivering scalable solutions.
+Hey, I'm **Om Prakash Yadav**, a Member of Technical Staff 2 (MTS 2) at **Tessell** based in Bangalore, India, building an AI-powered CloudOps desktop app with React, TypeScript, Tauri and Rust. Previously at Deloitte USI. I build GenAI and agentic features inside production full-stack apps: LLM integrations, RAG pipelines, tool calling, LangChain/LangGraph workflows, streaming AI UX and the evaluation and guardrails around them, on React/Angular front ends and Python/Node.js back ends.
 
 My expertise spans across the full frontend ecosystem, from React and Next.js to Angular and Flutter, with a strong foundation in TypeScript and modern development practices.
 

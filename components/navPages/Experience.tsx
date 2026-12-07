@@ -11,16 +11,16 @@ const experiences = [
     logo: "/tessell.svg",
     logoBg: "bg-[#0b1026] border-[#0b1026]",
     responsibilities: [
-      "Build full-stack features for Tessell's AI-powered Tauri cloud-operations desktop app spanning 28 AWS services, owning the React/TypeScript UI and Rust services (370+ commits).",
-      "Designed AI agents for SRE and DBA workflows that automate incident linkage, deployment tracking and reliability reports; ranked #1 for Most Ships to Production and 3rd overall in Tessell's company-wide hackathon.",
+      "Ship GenAI features inside a production full-stack app: Tessell's AI-powered cloud-operations desktop app spanning 28 AWS services, owning the React/TypeScript UI and Rust services (370+ commits).",
+      "Designed multi-step AI agents for SRE and DBA workflows that automate incident linkage, deployment tracking and reliability reports; ranked #1 for Most Ships to Production and 3rd overall in Tessell's company-wide hackathon.",
+      "Built human-in-the-loop runbook execution for AI-surfaced cloud findings: gated step-by-step approval, parameter-edit-and-retry, a no-impact dry-run mode, execution history as an audit trail, and automatic resume after AWS SSO re-authentication.",
+      "Delivered the Knowledge Base chat UI with streaming LLM responses over SSE, keeping streams alive across navigation, and added an LLM-driven integration-analysis phase.",
+      "Shipped OAuth integrations for GitHub, Google Drive, Jira, Linear and Slack, and moved integration tokens from plaintext JSON into the OS keychain to protect client credentials.",
       "Owned the end-to-end onboarding flow: pre-login tool checks with Homebrew detection and auto-resume, AWS/Azure profile auto-discovery, per-provider cloud setup, resumable steps, and a code-signed Python 3.11 runtime bundled with the app and extracted silently on first launch.",
-      "Built the Cloud Estate browser: a profile index with per-profile refresh, rebuild and live scan progress, and an interactive force-graph network topology with neighbourhood highlighting, focus-on-select, animated edges, service glyphs, filter chips and light/dark canvas themes.",
-      "Shipped OAuth integrations for GitHub, Google Drive, Jira, Linear and Slack, moved integration tokens from plaintext JSON into the OS keychain, and added an LLM-driven integration-analysis phase.",
-      "Built gated step-by-step runbook execution for cloud findings, with parameter-edit retries, execution history, a no-impact dry-run mode and automatic resume after AWS SSO re-authentication.",
-      "Delivered the Knowledge Base UI with streaming chat, kept chat SSE streams alive across navigation, and made the scheduler run a full estate re-scan after every app update.",
+      "Built the Cloud Estate browser: a profile index with per-profile refresh, rebuild and live scan progress, and an interactive force-graph network topology with neighbourhood highlighting, focus-on-select, animated edges, service glyphs, filter chips and light/dark canvas themes; the scheduler re-scans the full estate after every app update.",
       "Contributed to the shared React design system and added WebDriver hooks for automated end-to-end UI testing."
     ],
-    technologies: ["React.js", "TypeScript", "Tauri", "Rust", "AWS", "Azure", "AI Agents", "LLMs", "OAuth 2.0", "SSE", "Zustand"],
+    technologies: ["AI Agents", "LLM APIs", "Human-in-the-Loop", "Streaming (SSE)", "React.js", "TypeScript", "Python", "Tauri", "Rust", "AWS", "Azure", "OAuth 2.0", "Zustand"],
     color: "from-orange-500 to-red-500"
   },
   {

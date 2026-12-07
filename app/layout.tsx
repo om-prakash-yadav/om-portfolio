@@ -16,7 +16,7 @@ import BackgroundScene from "@/components/three/BackgroundScene";
 
 export const metadata: Metadata = {
   title: "Om Prakash Yadav | Portfolio",
-  description: "Full-Stack Software Engineer, MTS 2 at Tessell - React, TypeScript, Node.js, Rust and AI agents",
+  description: "Full-Stack AI Engineer, MTS 2 at Tessell - GenAI and agentic systems with LLMs, RAG, LangChain and LangGraph, on React, TypeScript, Python and Rust",
   
 };
 
