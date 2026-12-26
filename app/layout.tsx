@@ -1,50 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Providers } from "./providers";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { metrophobic, jetbrainsMono, poppins } from "./font";
-import { Navbar } from "@/components/Navbar";
-import ScrollProgress from "@/components/ScrollProgress";
-import ScrollToTopBtn from "@/components/ScrollToTop";
-import Preloader from "@/components/Preloader";
-import { LightPullThemeSwitcher } from "@/components/ui/light-pull-theme-switcher";
-import { Cursor } from "@/components/ui/Cursor";
-import { Toaster } from "sonner";
-import SmoothScroll from "@/components/SmoothScroll";
-import BackgroundScene from "@/components/three/BackgroundScene";
-
 
 export const metadata: Metadata = {
-  title: "Om Prakash Yadav | Portfolio",
-  description: "Full-Stack AI Engineer, MTS 2 at Tessell - GenAI and agentic systems with LLMs, RAG, LangChain and LangGraph, on React, TypeScript, Python and Rust",
-  
+  title: "Om Prakash Yadav | Software & AI Engineer",
+  description: "Om Prakash Yadav — software engineer building agentic AI, cloud-native applications and thoughtful digital products. Explore experience, projects and technical skills.",
+  openGraph: { title: "Om Prakash Yadav | Software & AI Engineer", description: "AI, cloud operations and full-stack engineering.", type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={poppins.className}
-      >
-        <Providers>
-          {/* <CustomCursor /> */}
-          <Cursor />
-          {/* <ThemeToggle /> */}
-          <LightPullThemeSwitcher />
-          <SmoothScroll />
-          <BackgroundScene />
-          <Preloader />
-          <ScrollProgress />
-          <Navbar />
-          {children}
-          <Toaster richColors position="bottom-right"/>
-          <ScrollToTopBtn />
-        </Providers>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
 }
