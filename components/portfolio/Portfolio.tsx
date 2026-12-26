@@ -25,8 +25,8 @@ function ClipDemo() {
   return <article id="devclip" className="dev-show">
     <div className="dev-info">
       <p className="eyebrow">Featured project · Windows 10 & 11</p>
-      <h3><img src="https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/src-tauri/icons/128x128.png" alt="" width="50" height="50"/> DevClip</h3>
-      <p>I built a Windows clipboard manager with local search and AI tools. Search your history, paste a recent clip, or select an area of the screen to ask a question.</p>
+      <h3>DevClip</h3>
+      <p>I built a Windows clipboard manager with local search and AI tools. Select a message and DevClip rewrites it in place. With Ask Screen, you can select a coding problem and get an explanation without switching windows.</p>
       <Tags items={devclip.stack}/>
       <div className="actions"><External href={devclip.live!} className="button primary">Open product tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
     </div>
@@ -53,9 +53,7 @@ function ClipDemo() {
 }
 
 function Cover({project}: {project:Project}) {
-  if(project.title==="DockMind") return <span className="receipt"><small>DockMind · PO-4502</small><strong>72 <span>/ 80 kg</span></strong><span>Salmon received</span><i/><b>8 kg short</b></span>;
-  if(!project.images.length) return <span className="paper"><small>ResuMake</small><strong>Alex Chen</strong><span>Software Engineer</span><b>Experience</b><i/><i/><i/><b>Education</b><i/></span>;
-  return <img src={project.images[0]} alt={project.title + " preview"} loading="lazy"/>;
+  return <img src={project.images[0]} alt={project.title + " · " + project.captions?.[0]} loading="lazy"/>;
 }
 
 function ProjectGallery({ project, onClose }: { project: Project | null; onClose: () => void }) {
@@ -83,9 +81,9 @@ function ProjectGallery({ project, onClose }: { project: Project | null; onClose
   return <dialog ref={dialog} className="gallery" aria-labelledby="gallery-title" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     {project && <div className="gallery-content">
       <div className="gallery-head"><div><p className="eyebrow">{project.subtitle}</p><h2 id="gallery-title">{project.title}</h2></div><button className="icon-btn" autoFocus onClick={onClose} aria-label="Close project"><X /></button></div>
-      {!project.images.length ? <div className="sample-resume"><Cover project={project}/><small>Illustrative resume layout</small></div> :
+      {project.images.length > 0 &&
         <><div className="gallery-image">
-          <img src={project.images[index] ?? project.images[0]} alt={project.title+" preview "+(index+1)}/>
+          <img src={project.images[index] ?? project.images[0]} alt={project.title+" · "+project.captions?.[index]}/>
         </div>
         <div className="image-meta"><span>{project.captions?.[index]}</span><External href={project.images[index] ?? project.images[0]}>Open original ↗</External></div></>}
       {project.images.length > 1 && <div className="gallery-controls">
@@ -139,12 +137,21 @@ export function Portfolio() {
         <ClipDemo/>
         <h3 className="more-projects">More projects</h3>
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
-        <div className="project-grid">{shown.map((project) => <article key={project.title} className="project-card">
+        <div className="project-grid">{shown.filter(item=>item.images.length).map((project) => <article key={project.title} className="project-card">
           <button className={"project-visual " + project.tone + (project.mobile ? " mobile" : "")} onClick={() => setSelected(project)} aria-label={"View " + project.title + " project details"}>
             <Cover project={project}/><span className="project-open"><ArrowUpRight size={20}/></span>
           </button>
           <div className="project-copy"><p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3><p>{project.description}</p><Tags items={project.stack}/><button className="text-link" onClick={() => setSelected(project)}>View project <ArrowUpRight size={16}/></button></div>
         </article>)}</div>
+        {shown.filter(item=>!item.images.length).map(project=>
+          <article key={project.title} className="project-copy project-row">
+            <p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3>
+            <p>{project.description}</p><Tags items={project.stack}/>
+            <div className="actions">
+              {project.live && <External href={project.live} className="text-link">{project.liveLabel ?? "Live demo"} <ArrowUpRight size={16}/></External>}
+              {project.github && <External href={project.github} className="text-link">Source code <Github size={16}/></External>}
+            </div>
+          </article>)}
         <External href={profile.github} className="button secondary all-work"><Github size={18}/> More on GitHub <ArrowUpRight size={16}/></External>
       </section>
       <section id="experience" className="wrap section">
