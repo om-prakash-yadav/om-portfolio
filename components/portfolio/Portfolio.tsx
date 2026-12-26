@@ -18,30 +18,43 @@ function External({ href, children, className = "" }: { href: string; children: 
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-const tours = [["error","App error"],["chart","Chart analysis"],["form","Fill a form"],["screen","Coding challenge"]];
-
-function ClipDemo({open}: {open: () => void}) {
-  const [scene,select] = useState("error");
-  const url = devclip.live + "?example=" + scene + "#screen";
+function ClipDemo() {
+  const [index,select] = useState(0);
+  const count = devclip.images.length;
+  const label = devclip.captions?.[index];
   return <article id="devclip" className="dev-show">
     <div className="dev-info">
       <p className="eyebrow">Featured project · Windows 10 & 11</p>
       <h3><img src="https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/src-tauri/icons/128x128.png" alt="" width="50" height="50"/> DevClip</h3>
-      <p>I built a Windows clipboard manager with local search and AI tools. Watch Ask Screen read a selected area and suggest the next step.</p>
+      <p>I built a Windows clipboard manager with local search and AI tools. Search your history, paste a recent clip, or select an area of the screen to ask a question.</p>
       <Tags items={devclip.stack}/>
-      <div className="actions"><External href={url} className="button primary">Full tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
-      <button className="text-link" onClick={open}>See 6 app screenshots <ArrowUpRight size={16}/></button>
+      <div className="actions"><External href={devclip.live!} className="button primary">Open product tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
     </div>
-    <div className="tour-wrap">
-      <div className="filters" aria-label="DevClip demos">{tours.map(([id,label])=><button key={id} aria-pressed={id===scene} onClick={()=>select(id)}>{label}</button>)}</div>
-      <iframe key={scene} title="DevClip animated product tour" src={url} loading="lazy" allowFullScreen/>
+    <div className="clip-viewer" role="group" aria-label="DevClip screenshots" onKeyDown={event=>{
+      if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
+        event.preventDefault();
+        select(i=>(i+count+(event.key==="ArrowRight"?1:-1))%count);
+      }
+    }}>
+      <a className="clip-stage" href={devclip.images[index]} target="_blank" rel="noopener noreferrer" aria-label={"Open original DevClip image: "+label}>
+        <img src={devclip.images[index]} alt={"DevClip · "+label} loading="lazy"/>
+      </a>
+      <div className="clip-controls">
+        <button className="icon-btn" onClick={()=>select((index+count-1)%count)} aria-label="Previous DevClip image"><ArrowLeft size={18}/></button>
+        <span aria-live="polite">{label} · {index+1} / {count}</span>
+        <button className="icon-btn" onClick={()=>select((index+1)%count)} aria-label="Next DevClip image"><ArrowRight size={18}/></button>
+      </div>
+      <div className="clip-strip">{devclip.images.map((image,i)=>
+        <button key={image} aria-label={"Show "+devclip.captions?.[i]} aria-pressed={i===index} onClick={()=>select(i)}>
+          <img loading="lazy" src={image} alt=""/>
+        </button>)}</div>
     </div>
   </article>;
 }
 
 function Cover({project}: {project:Project}) {
   if(project.title==="DockMind") return <span className="receipt"><small>DockMind · PO-4502</small><strong>72 <span>/ 80 kg</span></strong><span>Salmon received</span><i/><b>8 kg short</b></span>;
-  if(project.preview) return <span className="paper"><small>ResuMake</small><strong>Alex Chen</strong><span>Software Engineer</span><b>Experience</b><i/><i/><i/><b>Education</b><i/></span>;
+  if(!project.images.length) return <span className="paper"><small>ResuMake</small><strong>Alex Chen</strong><span>Software Engineer</span><b>Experience</b><i/><i/><i/><b>Education</b><i/></span>;
   return <img src={project.images[0]} alt={project.title + " preview"} loading="lazy"/>;
 }
 
@@ -70,7 +83,7 @@ function ProjectGallery({ project, onClose }: { project: Project | null; onClose
   return <dialog ref={dialog} className="gallery" aria-labelledby="gallery-title" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     {project && <div className="gallery-content">
       <div className="gallery-head"><div><p className="eyebrow">{project.subtitle}</p><h2 id="gallery-title">{project.title}</h2></div><button className="icon-btn" autoFocus onClick={onClose} aria-label="Close project"><X /></button></div>
-      {project.preview ? <iframe className="app-preview" title={project.title+" live preview"} src={project.preview}/> :
+      {!project.images.length ? <div className="sample-resume"><Cover project={project}/><small>Illustrative resume layout</small></div> :
         <><div className="gallery-image">
           <img src={project.images[index] ?? project.images[0]} alt={project.title+" preview "+(index+1)}/>
         </div>
@@ -111,7 +124,7 @@ export function Portfolio() {
           <h1>Om Prakash<br/><em>Yadav<span>.</span></em></h1>
           <p className="hero-name">Software & AI Engineer</p>
           <p className="hero-description">I build tools for developers, from AI runbooks across 28 AWS services at Tessell to DevClip, my open-source Windows clipboard manager.</p>
-          <div className="actions"><a href="#devclip" className="button primary">Watch DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
+          <div className="actions"><a href="#devclip" className="button primary">Explore DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
           <div className="hero-social"><span><MapPin size={16}/> Bengaluru, India</span><External href={profile.github}><Github size={19}/><span className="sr-only">GitHub</span></External><External href={profile.linkedin}><Linkedin size={19}/><span className="sr-only">LinkedIn</span></External></div>
         </div>
         <div className="hero-art">
@@ -123,7 +136,7 @@ export function Portfolio() {
       </section>
       <section id="projects" className="wrap section">
         <div className="section-heading"><div><h2>Selected projects<span>.</span></h2></div><p>Production products, open-source tools and personal projects — across AI, cloud, web and mobile.</p></div>
-        <ClipDemo open={()=>setSelected(devclip)}/>
+        <ClipDemo/>
         <h3 className="more-projects">More projects</h3>
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
         <div className="project-grid">{shown.map((project) => <article key={project.title} className="project-card">

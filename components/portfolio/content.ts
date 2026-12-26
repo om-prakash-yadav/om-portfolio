@@ -40,11 +40,12 @@ export const experience = [
 ];
 
 export type Category = "AI & Cloud" | "Full-stack" | "Mobile" | "Open source" | "Frontend";
-export type Project = { captions?: string[]; preview?: string; title: string; category: Category; subtitle: string; description: string; images: string[]; stack: string[]; mobile?: boolean; github?: string; live?: string; liveLabel?: string; tone: string };
+export type Project = { captions?: string[]; title: string; category: Category; subtitle: string; description: string; images: string[]; stack: string[]; mobile?: boolean; github?: string; live?: string; liveLabel?: string; tone: string };
 const devAssets = "https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/docs/images/";
 export const devclip: Project = {
   title: "DevClip", subtitle: "Windows 10 & 11 · Desktop productivity", category: "Open source",
   description: "I built a desktop bar that keeps recent clips a click away. A Rust backend stores searchable history in SQLite. The app previews a clip and checks the destination before pasting. Optional AI actions can rewrite selected text or explain a screen region you choose to share.",
+  captions: ["Overview","Quick paste","History","AI actions","Ask Screen","Secret guard"],
   images: ["hero","hover","palette","ai-actions","ask-screen","secret-guard"].map(name => devAssets + name + ".png"),
   stack: ["Tauri 2","Rust","React","TypeScript","SQLite"],
   live: "https://devclip-two.vercel.app/", liveLabel: "Interactive tour",
@@ -75,7 +76,7 @@ export const projects: Project[] = [
   {
     title:"ResuMake",category:"Full-stack",subtitle:"AI resume builder · Web app",
     description:"Draft a resume with a live preview, use Groq to refine experience bullets and export a PDF. The editor keeps the document in view while you change sections.",
-    images:[],preview:"https://resumake-one.vercel.app/",stack:["Next.js","Tailwind CSS","Groq","PDF export"],github:"https://github.com/om-prakash-yadav/resume-maker",live:"https://resumake-one.vercel.app/",liveLabel:"Open builder",tone:"blue"
+    images:[],stack:["Next.js","Tailwind CSS","Groq","PDF export"],github:"https://github.com/om-prakash-yadav/resume-maker",live:"https://resumake-one.vercel.app/",liveLabel:"Open builder",tone:"blue"
   },
   { title: "Liquid Glass Nav", category: "Open source", subtitle: "Flutter package · pub.dev", description: "A customizable glassmorphism bottom navigation package with animation variants, haptic feedback and badge support.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/badges.png", "https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/gradient.png", "https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/minimal.png"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/liquid-glass-navigation", live: "https://pub.dev/packages/liquid_glass_nav", liveLabel: "pub.dev", mobile: true, tone: "violet" },
   { title: "Passion Browser", category: "Open source", subtitle: "Flutter · Web browser", description: "A feature-rich browser with built-in ad blocking and Material Design 3, including dark and light themes.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/home%20page.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/light%20theme%20of%20home%20page.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/App%20mode.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/quick%20menu.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/settings.jpg"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/passion-browser", live: "https://github.com/om-prakash-yadav/passion-browser/releases/tag/1.0.0", liveLabel: "Release", mobile: true, tone: "green" },
