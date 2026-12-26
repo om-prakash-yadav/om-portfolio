@@ -1,0 +1,16 @@
+name: Preview public project screens
+on:
+  push:
+    branches: [media/project-screens-8]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --prefix /tmp/capture playwright@1.56.1
+      - run: NODE_PATH=/tmp/capture/node_modules node scripts/screens.cjs
