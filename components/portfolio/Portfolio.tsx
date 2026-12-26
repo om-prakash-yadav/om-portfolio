@@ -6,7 +6,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cl
 import { devclip, experience, profile, projects, skills, type Category, type Project } from "./content";
 
 const OrbitScene = dynamic(() => import("./OrbitScene"), { ssr: false, loading: () => <div className="orbit-host"><div className="orb-fallback"><i/><i/><i/><b/></div></div> });
-const categories: ("All" | Category)[] = ["All", "AI & Cloud", "Full-stack", "Mobile", "Open source"];
+const categories: ("All" | Category)[] = ["All", "AI & Cloud", "Full-stack", "Frontend", "Mobile", "Open source"];
 const nav = [["Work", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["About", "#about"]];
 const skillIcons = [BrainCircuit, Code2, Layers3, Cloud, Smartphone];
 
@@ -18,35 +18,31 @@ function External({ href, children, className = "" }: { href: string; children: 
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-const samples = [
-  ["Code", "const clips = await history.search(query);"],
-  ["Link", "https://devclip-two.vercel.app/"],
-  ["Text", "Ship the Windows build and update the release notes."]
-];
+const tours = [["error","App error"],["chart","Chart analysis"],["form","Fill a form"],["screen","Coding challenge"]];
 
 function ClipDemo({open}: {open: () => void}) {
-  const [active, setActive] = useState(0);
-  const [value,setValue] = useState(samples[0][1]);
+  const [scene,select] = useState("error");
+  const url = devclip.live + "?example=" + scene + "#screen";
   return <article id="devclip" className="dev-show">
     <div className="dev-info">
       <p className="eyebrow">Featured project · Windows 10 & 11</p>
       <h3><img src="https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/src-tauri/icons/128x128.png" alt="" width="50" height="50"/> DevClip</h3>
-      <h4>Copy three things. Paste any one.</h4>
-      <p>I built a Windows desktop bar that puts your last three clips within reach. Search older clips locally, rewrite selected text, or ask AI about a screen region you choose to share.</p>
+      <p>I built a Windows clipboard manager with local search and AI tools. Watch Ask Screen read a selected area and suggest the next step.</p>
       <Tags items={devclip.stack}/>
-      <div className="actions"><External href={devclip.live!} className="button primary">Try the full tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
+      <div className="actions"><External href={url} className="button primary">Full tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
       <button className="text-link" onClick={open}>See 6 app screenshots <ArrowUpRight size={16}/></button>
     </div>
-    <div className="sandbox">
-      <div className="desk"><div className="desk-head"><span>DevClip</span>Quick paste demo</div>
-        <p>Pick a clip to paste into the editor.</p>
-        <div className="clipbar">{samples.map(([label,content],i)=><button key={label} aria-pressed={active===i} onClick={()=>{setActive(i);setValue(content)}}><b>{label}</b><span>{content}</span></button>)}</div>
-        <label htmlFor="sample-note">Scratchpad</label>
-        <textarea id="sample-note" spellCheck={false} value={value} onChange={e=>{setActive(-1);setValue(e.target.value)}}/>
-        <div className="desk-foot"><span>Sample data only · No clipboard access</span><button onClick={()=>{setActive(-1);setValue("")}}>Clear</button></div>
-      </div>
+    <div className="tour-wrap">
+      <div className="filters" aria-label="DevClip demos">{tours.map(([id,label])=><button key={id} aria-pressed={id===scene} onClick={()=>select(id)}>{label}</button>)}</div>
+      <iframe key={scene} title="DevClip animated product tour" src={url} loading="lazy" allowFullScreen/>
     </div>
   </article>;
+}
+
+function Cover({project}: {project:Project}) {
+  if(project.title==="DockMind") return <span className="receipt"><small>DockMind · PO-4502</small><strong>72 <span>/ 80 kg</span></strong><span>Salmon received</span><i/><b>8 kg short</b></span>;
+  if(project.preview) return <span className="paper"><small>ResuMake</small><strong>Alex Chen</strong><span>Software Engineer</span><b>Experience</b><i/><i/><i/><b>Education</b><i/></span>;
+  return <img src={project.images[0]} alt={project.title + " preview"} loading="lazy"/>;
 }
 
 function ProjectGallery({ project, onClose }: { project: Project | null; onClose: () => void }) {
@@ -57,12 +53,13 @@ function ProjectGallery({ project, onClose }: { project: Project | null; onClose
     const element = dialog.current;
     setIndex(0);
     element.showModal();
+    element.scrollTop = 0;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { element.close(); document.body.style.overflow = previousOverflow; };
   }, [project]);
   useEffect(() => {
-    if (!project) return;
+    if (!project || project.images.length < 2) return;
     const move = (event: KeyboardEvent) => {
       if (event.key === "ArrowRight") setIndex(i => (i + 1) % project.images.length);
       if (event.key === "ArrowLeft") setIndex(i => (i - 1 + project.images.length) % project.images.length);
@@ -73,9 +70,11 @@ function ProjectGallery({ project, onClose }: { project: Project | null; onClose
   return <dialog ref={dialog} className="gallery" aria-labelledby="gallery-title" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     {project && <div className="gallery-content">
       <div className="gallery-head"><div><p className="eyebrow">{project.subtitle}</p><h2 id="gallery-title">{project.title}</h2></div><button className="icon-btn" autoFocus onClick={onClose} aria-label="Close project"><X /></button></div>
-      <div className={"gallery-image " + (project.mobile ? "mobile" : "")}>
-        <img src={project.images[index] ?? project.images[0]} alt={project.title + " screenshot " + (index + 1)} />
-      </div>
+      {project.preview ? <iframe className="app-preview" title={project.title+" live preview"} src={project.preview}/> :
+        <><div className="gallery-image">
+          <img src={project.images[index] ?? project.images[0]} alt={project.title+" preview "+(index+1)}/>
+        </div>
+        <div className="image-meta"><span>{project.captions?.[index]}</span><External href={project.images[index] ?? project.images[0]}>Open original ↗</External></div></>}
       {project.images.length > 1 && <div className="gallery-controls">
         <button className="icon-btn" onClick={() => setIndex(i => (i - 1 + project.images.length) % project.images.length)} aria-label="Previous screenshot"><ArrowLeft /></button>
         <span aria-live="polite">{index + 1} / {project.images.length}</span>
@@ -112,7 +111,7 @@ export function Portfolio() {
           <h1>Om Prakash<br/><em>Yadav<span>.</span></em></h1>
           <p className="hero-name">Software & AI Engineer</p>
           <p className="hero-description">I build tools for developers, from AI runbooks across 28 AWS services at Tessell to DevClip, my open-source Windows clipboard manager.</p>
-          <div className="actions"><a href="#devclip" className="button primary">Try DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
+          <div className="actions"><a href="#devclip" className="button primary">Watch DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
           <div className="hero-social"><span><MapPin size={16}/> Bengaluru, India</span><External href={profile.github}><Github size={19}/><span className="sr-only">GitHub</span></External><External href={profile.linkedin}><Linkedin size={19}/><span className="sr-only">LinkedIn</span></External></div>
         </div>
         <div className="hero-art">
@@ -129,7 +128,7 @@ export function Portfolio() {
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
         <div className="project-grid">{shown.map((project) => <article key={project.title} className="project-card">
           <button className={"project-visual " + project.tone + (project.mobile ? " mobile" : "")} onClick={() => setSelected(project)} aria-label={"View " + project.title + " project details"}>
-            <img src={project.images[0]} alt={project.title + " project screenshot"} loading="lazy" /><span className="project-open"><ArrowUpRight size={20}/></span>
+            <Cover project={project}/><span className="project-open"><ArrowUpRight size={20}/></span>
           </button>
           <div className="project-copy"><p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3><p>{project.description}</p><Tags items={project.stack}/><button className="text-link" onClick={() => setSelected(project)}>View project <ArrowUpRight size={16}/></button></div>
         </article>)}</div>

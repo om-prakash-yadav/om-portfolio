@@ -39,8 +39,8 @@ export const experience = [
   }
 ];
 
-export type Category = "AI & Cloud" | "Full-stack" | "Mobile" | "Open source";
-export type Project = { title: string; category: Category; subtitle: string; description: string; images: string[]; stack: string[]; mobile?: boolean; github?: string; live?: string; liveLabel?: string; tone: string };
+export type Category = "AI & Cloud" | "Full-stack" | "Mobile" | "Open source" | "Frontend";
+export type Project = { captions?: string[]; preview?: string; title: string; category: Category; subtitle: string; description: string; images: string[]; stack: string[]; mobile?: boolean; github?: string; live?: string; liveLabel?: string; tone: string };
 const devAssets = "https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/docs/images/";
 export const devclip: Project = {
   title: "DevClip", subtitle: "Windows 10 & 11 · Desktop productivity", category: "Open source",
@@ -50,9 +50,33 @@ export const devclip: Project = {
   live: "https://devclip-two.vercel.app/", liveLabel: "Interactive tour",
   github: "https://github.com/om-prakash-yadav/devclip", tone:"blue"
 };
+const notes = "https://raw.githubusercontent.com/om-prakash-yadav/DockMind/main/kit/delivery-notes/";
 export const projects: Project[] = [
+  {
+    title: "DockMind", subtitle: "AI receiving assistant · Mobile", category: "AI & Cloud",
+    description: "Photograph a delivery note, even offline. A vision model reads the note, Java checks quantities against the purchase order, and the receiving clerk confirms or disputes the delivery. The sample order below shows how two deliveries add up.",
+    images: [notes+"note-2-short.png",notes+"note-4-followup.png",notes+"note-3-messy.png"],
+    captions: ["First delivery · 72 of 80 kg of salmon arrived. The clerk can flag the missing 8 kg.", "Follow-up · The remaining 8 kg brings the total to 80 kg after confirmation.", "Unclear handwriting · The clerk selects the purchase order manually."],
+    stack: ["React Native","Expo","Spring Boot","Java","Groq Vision"],github:"https://github.com/om-prakash-yadav/DockMind",tone:"aqua"
+  },
   { title: "AI CloudOps", category: "AI & Cloud", subtitle: "Tessell · Desktop application", description: "An AI-powered AWS and Azure cloud operations desktop app. I owned onboarding and profile discovery, the Cloud Estate browser and interactive network topology, OAuth integrations, and step-by-step runbook execution. Users can ask questions against live and synced cloud resources.", images: ["/cloudops/topology.webp", "/cloudops/estate.webp", "/cloudops/home.webp", "/cloudops/resources.webp", "/cloudops/chat.webp"], stack: ["React", "TypeScript", "Tauri", "Rust", "Python", "AWS"], tone: "aqua" },
   { title: "Henry Schein GEP", category: "Full-stack", subtitle: "Deloitte USI · Enterprise healthcare", description: "Built and optimized full-stack modules for the healthcare suite, including JWT-secured REST APIs and reusable React components. Improvements helped cut load times by 25% and new-developer onboarding time by 40%. Recognized with Applause and Spot Awards.", images: ["/henry-schein.png"], stack: ["React", "Redux", "Node.js", "Express", "JWT"], tone: "blue" },
+  {
+    title:"Cube", category:"Frontend", subtitle:"Video dating · Product website",
+    description:"A product website for a video-first dating app. Visitors can explore short video profiles, see how matching works and join the beta waitlist.",
+    images:["https://cube-pi.vercel.app/home/1.png","https://cube-pi.vercel.app/home/2.png","https://cube-pi.vercel.app/home/sec3/4.png","https://cube-pi.vercel.app/home/sec3/6.png"],
+    stack:["Next.js","Responsive design","Video"],live:"https://cube-pi.vercel.app/",liveLabel:"Visit Cube",tone:"peach"
+  },
+  {
+    title:"Rook’s Move", category:"Frontend", subtitle:"Real-time multiplayer · Web game",
+    description:"Two players race a rook to the bottom-left corner of an 8 × 8 board. I built the frontend with Phaser for gameplay, Redux for shared UI state and Socket.IO for live moves.",
+    images:["https://rook-move-frontend.vercel.app/assets/banner.svg"],stack:["React","Phaser 3","Redux","Socket.IO"],github:"https://github.com/om-prakash-yadav/rook-move-frontend",live:"https://rook-move-frontend.vercel.app/",liveLabel:"Open game",tone:"violet"
+  },
+  {
+    title:"ResuMake",category:"Full-stack",subtitle:"AI resume builder · Web app",
+    description:"Draft a resume with a live preview, use Groq to refine experience bullets and export a PDF. The editor keeps the document in view while you change sections.",
+    images:[],preview:"https://resumake-one.vercel.app/",stack:["Next.js","Tailwind CSS","Groq","PDF export"],github:"https://github.com/om-prakash-yadav/resume-maker",live:"https://resumake-one.vercel.app/",liveLabel:"Open builder",tone:"blue"
+  },
   { title: "Liquid Glass Nav", category: "Open source", subtitle: "Flutter package · pub.dev", description: "A customizable glassmorphism bottom navigation package with animation variants, haptic feedback and badge support.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/badges.png", "https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/gradient.png", "https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/minimal.png"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/liquid-glass-navigation", live: "https://pub.dev/packages/liquid_glass_nav", liveLabel: "pub.dev", mobile: true, tone: "violet" },
   { title: "Passion Browser", category: "Open source", subtitle: "Flutter · Web browser", description: "A feature-rich browser with built-in ad blocking and Material Design 3, including dark and light themes.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/home%20page.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/light%20theme%20of%20home%20page.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/App%20mode.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/quick%20menu.jpg", "https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/settings.jpg"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/passion-browser", live: "https://github.com/om-prakash-yadav/passion-browser/releases/tag/1.0.0", liveLabel: "Release", mobile: true, tone: "green" },
   { title: "Hospital Management", category: "Full-stack", subtitle: "MERN application", description: "A full-stack hospital management application with appointment scheduling, online medical reports, doctor information and JWT authentication.", images: ["https://user-images.githubusercontent.com/100460788/215819644-9abea62e-87aa-4fc9-9dbb-2dec52ea1c65.png", "https://user-images.githubusercontent.com/100460788/215819655-f6bba72e-2fb0-4487-af0c-cc692c86cfa1.png", "https://user-images.githubusercontent.com/100460788/215819662-c8a1ca12-d7f3-465b-b0dd-22f6361777ae.png", "https://user-images.githubusercontent.com/100460788/215819659-ddf130ff-97b1-4a22-9f2b-0d561cff2630.png", "https://user-images.githubusercontent.com/100460788/215819675-274806ae-eb74-4ac0-bce4-51c9ede2bc7f.png", "https://user-images.githubusercontent.com/100460788/215819668-9e12eb1b-412f-4f27-b4ee-0eb807a19d2a.png"], stack: ["React", "Redux", "Node.js", "Express", "MongoDB", "JWT"], github: "https://github.com/om-prakash-yadav/Hospital-Management-System-User-Side", live: "https://hospital-management-system-user-sid.vercel.app/", tone: "green" },
