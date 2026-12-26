@@ -1,0 +1,28 @@
+name: Record DevClip demos
+on:
+  push:
+    branches: [media/devclip-take-1]
+    paths: ['scripts/record-tour.cjs']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare recorder
+        run: |
+          npm install --prefix /tmp/recorder playwright@1.56.1
+          /tmp/recorder/node_modules/.bin/playwright install chromium --only-shell
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Capture public sample workflows
+        run: NODE_PATH=/tmp/recorder/node_modules node scripts/record-tour.cjs
+      - name: Export public video previews
+        run: |
+          for scene in paste rewrite; do
+            base64 -w 1024 "public/devclip-$scene.mp4" | sed "s/^/MEDIA-$scene /"
+          done
