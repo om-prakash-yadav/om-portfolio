@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cloud, Code2, Download, Github, GraduationCap, Layers3, Linkedin, Mail, MapPin, Menu, Smartphone, X } from "lucide-react";
-import { devclip, experience, profile, projects, skills, type Category, type Project } from "./content";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cloud, Code2, Download, Github, GraduationCap, Layers3, Linkedin, Mail, MapPin, Menu, Play, Smartphone, X } from "lucide-react";
+import { experience, profile, projects, skills, type Category, type Project } from "./content";
 
 const OrbitScene = dynamic(() => import("./OrbitScene"), { ssr: false, loading: () => <div className="orbit-host"><div className="orb-fallback"><i/><i/><i/><b/></div></div> });
 const categories: ("All" | Category)[] = ["All", "AI & Cloud", "Full-stack", "Frontend", "Mobile", "Open source"];
@@ -18,41 +18,8 @@ function External({ href, children, className = "" }: { href: string; children: 
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-function ClipDemo() {
-  const [index,select] = useState(0);
-  const count = devclip.images.length;
-  const label = devclip.captions?.[index];
-  return <article id="devclip" className="dev-show">
-    <div className="dev-info">
-      <p className="eyebrow">Featured project · Windows 10 & 11</p>
-      <h3>DevClip</h3>
-      <p>I built a Windows clipboard manager with local search and AI tools. Select a message and DevClip rewrites it in place. With Ask Screen, you can select a coding problem and get an explanation without switching windows.</p>
-      <Tags items={devclip.stack}/>
-      <div className="actions"><External href={devclip.live!} className="button primary">Open product tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
-    </div>
-    <div className="clip-viewer" role="group" aria-label="DevClip screenshots" onKeyDown={event=>{
-      if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
-        event.preventDefault();
-        select(i=>(i+count+(event.key==="ArrowRight"?1:-1))%count);
-      }
-    }}>
-      <a className="clip-stage" href={devclip.images[index]} target="_blank" rel="noopener noreferrer" aria-label={"Open original DevClip image: "+label}>
-        <img src={devclip.images[index]} alt={"DevClip · "+label} loading="lazy"/>
-      </a>
-      <div className="clip-controls">
-        <button className="icon-btn" onClick={()=>select((index+count-1)%count)} aria-label="Previous DevClip image"><ArrowLeft size={18}/></button>
-        <span aria-live="polite">{label} · {index+1} / {count}</span>
-        <button className="icon-btn" onClick={()=>select((index+1)%count)} aria-label="Next DevClip image"><ArrowRight size={18}/></button>
-      </div>
-      <div className="clip-strip">{devclip.images.map((image,i)=>
-        <button key={image} aria-label={"Show "+devclip.captions?.[i]} aria-pressed={i===index} onClick={()=>select(i)}>
-          <img loading="lazy" src={image} alt=""/>
-        </button>)}</div>
-    </div>
-  </article>;
-}
-
 function Cover({project}: {project:Project}) {
+  if(project.videos) return <video muted playsInline preload="metadata" aria-hidden="true" src={project.videos[0]+"#t=1.5"}/>;
   return <img src={project.images[0]} alt={project.title + " · " + project.captions?.[0]} loading="lazy"/>;
 }
 
@@ -81,6 +48,13 @@ function ProjectGallery({ project, onClose }: { project: Project | null; onClose
   return <dialog ref={dialog} className="gallery" aria-labelledby="gallery-title" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     {project && <div className="gallery-content">
       <div className="gallery-head"><div><p className="eyebrow">{project.subtitle}</p><h2 id="gallery-title">{project.title}</h2></div><button className="icon-btn" autoFocus onClick={onClose} aria-label="Close project"><X /></button></div>
+      {project.videos && <>
+        <video key={project.videos[index] ?? project.videos[0]} className="tour-video" aria-label={project.captions?.[index]} controls playsInline muted autoPlay src={project.videos[index] ?? project.videos[0]}/>
+        <div className="filters tour-controls" aria-label="Recorded walkthroughs">
+          {project.videos.map((url,i)=><button key={url} aria-pressed={index===i} onClick={()=>setIndex(i)}>{project.captions?.[i]}</button>)}
+        </div>
+        <small>Recorded from the interactive tour using sample data.</small>
+      </>}
       {project.images.length > 0 &&
         <><div className="gallery-image">
           <img src={project.images[index] ?? project.images[0]} alt={project.title+" · "+project.captions?.[index]}/>
@@ -121,8 +95,8 @@ export function Portfolio() {
           <div className="availability"><span/> Available for new opportunities</div>
           <h1>Om Prakash<br/><em>Yadav<span>.</span></em></h1>
           <p className="hero-name">Software & AI Engineer</p>
-          <p className="hero-description">I build tools for developers, from AI runbooks across 28 AWS services at Tessell to DevClip, my open-source Windows clipboard manager.</p>
-          <div className="actions"><a href="#devclip" className="button primary">Explore DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
+          <p className="hero-description">I build web and desktop apps for cloud operations and healthcare, from AI runbooks to order tracking.</p>
+          <div className="actions"><a href="#projects" className="button primary">View projects <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
           <div className="hero-social"><span><MapPin size={16}/> Bengaluru, India</span><External href={profile.github}><Github size={19}/><span className="sr-only">GitHub</span></External><External href={profile.linkedin}><Linkedin size={19}/><span className="sr-only">LinkedIn</span></External></div>
         </div>
         <div className="hero-art">
@@ -133,17 +107,15 @@ export function Portfolio() {
         <div><strong>2+<span> yrs</span></strong><p>Professional experience</p></div><div><strong>28</strong><p>AWS services at Tessell</p></div><div><strong>25<span>%</span></strong><p>Load-time reduction at Deloitte</p></div><div><strong>2</strong><p>Deloitte delivery awards</p></div>
       </section>
       <section id="projects" className="wrap section">
-        <div className="section-heading"><div><h2>Selected projects<span>.</span></h2></div><p>Production products, open-source tools and personal projects — across AI, cloud, web and mobile.</p></div>
-        <ClipDemo/>
-        <h3 className="more-projects">More projects</h3>
+        <div className="section-heading"><div><h2>Selected projects<span>.</span></h2></div></div>
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
-        <div className="project-grid">{shown.filter(item=>item.images.length).map((project) => <article key={project.title} className="project-card">
+        <div className="project-grid">{shown.filter(item=>item.images.length || item.videos).map((project) => <article key={project.title} id={project.title.toLowerCase().replaceAll(" ","-")} className="project-card">
           <button className={"project-visual " + project.tone + (project.mobile ? " mobile" : "")} onClick={() => setSelected(project)} aria-label={"View " + project.title + " project details"}>
-            <Cover project={project}/><span className="project-open"><ArrowUpRight size={20}/></span>
+            <Cover project={project}/><span className="project-open">{project.videos ? <Play size={17} fill="currentColor"/> : <ArrowUpRight size={20}/>}</span>
           </button>
-          <div className="project-copy"><p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3><p>{project.description}</p><Tags items={project.stack}/><button className="text-link" onClick={() => setSelected(project)}>View project <ArrowUpRight size={16}/></button></div>
+          <div className="project-copy"><p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3><p>{project.summary ?? project.description}</p><Tags items={project.stack.slice(0,3)}/><button className="text-link" onClick={() => setSelected(project)}>{project.videos ? "Watch demos" : "View project"} <ArrowUpRight size={16}/></button></div>
         </article>)}</div>
-        {shown.filter(item=>!item.images.length).map(project=>
+        {shown.filter(item=>!item.images.length && !item.videos).map(project=>
           <article key={project.title} className="project-copy project-row">
             <p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3>
             <p>{project.description}</p><Tags items={project.stack}/>
@@ -173,6 +145,6 @@ export function Portfolio() {
       <section id="contact" className="wrap section contact"><div><p className="eyebrow">Let's connect</p><h2>Let's build something<br/>meaningful<span>.</span></h2><p>Open to software engineering, AI engineering and full-stack opportunities.</p></div><div className="contact-actions"><a className="button primary" href={"mailto:" + profile.email}><Mail size={20}/> Get in touch <ArrowUpRight size={16}/></a><a className="email" href={"mailto:" + profile.email}>{profile.email}</a><div className="actions"><External href={profile.linkedin} className="button secondary"><Linkedin size={18}/> LinkedIn</External><External href={profile.github} className="button secondary"><Github size={18}/> GitHub</External></div></div></section>
     </main>
     <footer className="wrap footer"><span>© 2026 Om Prakash Yadav</span><a href="#home">Back to top ↑</a></footer>
-    <ProjectGallery project={selected} onClose={() => setSelected(null)}/>
+    <ProjectGallery key={selected?.title} project={selected} onClose={() => setSelected(null)}/>
   </>;
 }
