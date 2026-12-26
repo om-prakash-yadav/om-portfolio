@@ -231,3 +231,21 @@ h1,h2,h3,h4,p { margin:0; }
 #resumake .glass-art{transform:rotate(180deg)}
 #cube .project-visual,#resumake .project-visual{padding:clamp(16px,2vw,28px);background:#0b1129}
 #cube .project-open,#resumake .project-open{top:6px;right:6px;width:30px;height:30px}
+
+.hero .hero-art{position:relative;inset:auto;height:auto;display:grid;place-items:center;margin:0;background:none}
+.hero{grid-template-columns:49% 51%}
+.hero-copy{min-width:0}
+.stack-art{position:relative;width:100%;max-width:640px;background:radial-gradient(ellipse at 50% 53%,#533fc539,transparent 63%),radial-gradient(ellipse at 45% 38%,#2cbeff17,transparent 60%)}
+.stack-art>svg{display:block;width:100%;overflow:visible}
+.stack-toggle{position:absolute;bottom:1%;right:3%;width:38px;height:38px;display:grid;place-items:center;border:1px solid #a1c7ff30;border-radius:50%;background:#111b2990;color:#b5c9e7}
+.stack-toggle:hover{border-color:var(--green);color:var(--green)}
+.stack-float{animation:stack-drift 6s ease-in-out infinite}
+.stack-led{animation:stack-blink 3s ease-in-out infinite}
+.stack-flow{stroke-dasharray:9 116;animation:stack-trace 3.5s linear infinite}
+.stack-art.is-paused *{animation-play-state:paused}
+@keyframes stack-drift{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes stack-trace{from{stroke-dashoffset:10}to{stroke-dashoffset:-115}}
+@keyframes stack-blink{0%,100%{opacity:.3}35%,65%{opacity:1}}
+@media(max-width:950px){.hero-description{max-width:95%}.hero h1{font-size:7.9vw}}
+@media(max-width:700px){.hero .hero-art{margin:18px auto 14px;width:100%;max-width:485px}.hero h1{font-size:clamp(52px,15.1vw,98px)}.stack-toggle{right:0;bottom:-3%}.hero-description{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.stack-art *{animation:none!important}.stack-toggle,.stack-flow{display:none}}

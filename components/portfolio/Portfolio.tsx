@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import dynamic from "next/dynamic";
+import StackIllustration from "./StackIllustration";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cloud, Code2, Download, Github, GraduationCap, Layers3, Linkedin, Mail, MapPin, Menu, Play, Smartphone, X } from "lucide-react";
 import { experience, profile, projects, skills, type Category, type Project } from "./content";
 
-const OrbitScene = dynamic(() => import("./OrbitScene"), { ssr: false, loading: () => <div className="orbit-host"><div className="orb-fallback"><i/><i/><i/><b/></div></div> });
 const categories: ("All" | Category)[] = ["All", "AI & Cloud", "Full-stack", "Frontend", "Mobile", "Open source"];
 const nav = [["Work", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"], ["About", "#about"]];
 const skillIcons = [BrainCircuit, Code2, Layers3, Cloud, Smartphone];
@@ -95,13 +94,13 @@ export function Portfolio() {
         <div className="hero-copy">
           <div className="availability"><span/> Available for new opportunities</div>
           <h1>Om Prakash<br/><em>Yadav<span>.</span></em></h1>
-          <p className="hero-name">Software & AI Engineer</p>
+          <p className="hero-name">Full-Stack & AI Engineer</p>
           <p className="hero-description">I build web and desktop apps for cloud operations and healthcare, from AI runbooks to order tracking.</p>
           <div className="actions"><a href="#projects" className="button primary">View projects <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
           <div className="hero-social"><span><MapPin size={16}/> Bengaluru, India</span><External href={profile.github}><Github size={19}/><span className="sr-only">GitHub</span></External><External href={profile.linkedin}><Linkedin size={19}/><span className="sr-only">LinkedIn</span></External></div>
         </div>
         <div className="hero-art">
-          <OrbitScene/>
+          <StackIllustration/>
         </div>
       </section>
       <section className="wrap proof" aria-label="Career highlights">
