@@ -58,9 +58,9 @@ export const projects: Project[] = [
   },
   { title: "Henry Schein GEP", category: "Full-stack", subtitle: "Deloitte USI · Enterprise healthcare", description: "Built and optimized full-stack modules for the healthcare suite, including JWT-secured REST APIs and reusable React components. Improvements helped cut load times by 25% and new-developer onboarding time by 40%. Recognized with Applause and Spot Awards.", images: [], captions: [], stack: ["React", "Redux", "Node.js", "Express", "JWT"], tone: "blue" },
   {
-    title:"Cube", category:"Frontend", subtitle:"Video dating · Product website",
+    title:"Cube", summary:"Explore video profiles and see how shared interests turn into a match.", category:"Frontend", subtitle:"Video dating · Product website",
     description:"A product website for a video-first dating app. Visitors can explore short video profiles, see how matching works and join the beta waitlist.",
-    images: [], captions: [],
+    images: ["/cube-hero.jpg"], captions: ["Cube homepage · Match preview"],
     stack:["Next.js","Responsive design","Video"],live:"https://cube-pi.vercel.app/",liveLabel:"Visit Cube",tone:"peach"
   },
   {
@@ -69,9 +69,9 @@ export const projects: Project[] = [
     images: ["/rook-banner.svg"], captions: ["Rook’s Move · README artwork"],stack:["React","Phaser 3","Redux","Socket.IO"],github:"https://github.com/om-prakash-yadav/rook-move-frontend",live:"https://rook-move-frontend.vercel.app/",liveLabel:"Open game",tone:"violet"
   },
   {
-    title:"ResuMake",category:"Full-stack",subtitle:"AI resume builder · Web app",
+    title:"ResuMake", summary:"Build a resume with live previews, AI-assisted edits and PDF export.",category:"Full-stack",subtitle:"AI resume builder · Web app",
     description:"Draft a resume with a live preview, use Groq to refine experience bullets and export a PDF. The editor keeps the document in view while you change sections.",
-    images:[],stack:["Next.js","Tailwind CSS","Groq","PDF export"],github:"https://github.com/om-prakash-yadav/resume-maker",live:"https://resumake-one.vercel.app/",liveLabel:"Open builder",tone:"blue"
+    images:["/resumake-hero.jpg"], captions:["Choose AI assistance or start from scratch"],stack:["Next.js","Tailwind CSS","Groq","PDF export"],github:"https://github.com/om-prakash-yadav/resume-maker",live:"https://resumake-one.vercel.app/",liveLabel:"Open builder",tone:"blue"
   },
   { title: "Liquid Glass Nav", summary: "Add animated navigation, badges and haptic feedback to Flutter apps.", category: "Open source", subtitle: "Flutter package · pub.dev", description: "A customizable glassmorphism bottom navigation package with animation variants, haptic feedback and badge support.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/liquid-glass-navigation/main/screenshots/badges.png"], captions: ["Navigation with unread badges"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/liquid-glass-navigation", live: "https://pub.dev/packages/liquid_glass_nav", liveLabel: "pub.dev", mobile: true, tone: "violet" },
   { title: "Passion Browser", summary: "Browse with built-in ad blocking and switch between light and dark themes.", category: "Open source", subtitle: "Flutter · Web browser", description: "A feature-rich browser with built-in ad blocking and Material Design 3, including dark and light themes.", images: ["https://raw.githubusercontent.com/om-prakash-yadav/passion-browser/main/.github/assets/home%20page.jpg"], captions: ["Search or open a favorite"], stack: ["Flutter", "Dart"], github: "https://github.com/om-prakash-yadav/passion-browser", live: "https://github.com/om-prakash-yadav/passion-browser/releases/tag/1.0.0", liveLabel: "Release", mobile: true, tone: "green" },

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cloud, Code2, Download, Github, GraduationCap, Layers3, Linkedin, Mail, MapPin, Menu, Play, Smartphone, X } from "lucide-react";
@@ -111,6 +112,7 @@ export function Portfolio() {
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
         <div className="project-grid">{shown.filter(item=>item.images.length || item.videos).map((project) => <article key={project.title} id={project.title.toLowerCase().replaceAll(" ","-")} className="project-card">
           <button className={"project-visual " + project.tone + (project.mobile ? " mobile" : "")} onClick={() => setSelected(project)} aria-label={"View " + project.title + " project details"}>
+            {(project.title==="Cube" || project.title==="ResuMake") && <Image className="glass-art" src="/project-glass.png" sizes="(max-width: 760px) 100vw, 550px" fill alt="" />}
             <Cover project={project}/><span className="project-open">{project.videos ? <Play size={17} fill="currentColor"/> : <ArrowUpRight size={20}/>}</span>
           </button>
           <div className="project-copy"><p className="eyebrow">{project.subtitle}</p><h3>{project.title}</h3><p>{project.summary ?? project.description}</p><Tags items={project.stack.slice(0,3)}/><button className="text-link" onClick={() => setSelected(project)}>{project.videos ? "Watch demos" : "View project"} <ArrowUpRight size={16}/></button></div>

@@ -225,3 +225,9 @@ h1,h2,h3,h4,p { margin:0; }
 @media(max-width:850px){.project-row{display:flex;align-items:flex-start;gap:10px}.project-row .actions{flex-wrap:wrap}}
 
 .project-card .project-copy>p:not(.eyebrow){display:block;overflow:visible}.project-row .actions .text-link{white-space:nowrap}.project-row .actions{gap:14px;flex-wrap:wrap}
+
+.project-visual img.glass-art{object-fit:cover;pointer-events:none;border-radius:0;box-shadow:none;transform:none}
+.project-visual .glass-art + img{position:relative;border:1px solid #ffffff24;box-shadow:0 8px 24px #03061780}
+#resumake .glass-art{transform:rotate(180deg)}
+#cube .project-visual,#resumake .project-visual{padding:clamp(16px,2vw,28px);background:#0b1129}
+#cube .project-open,#resumake .project-open{top:6px;right:6px;width:30px;height:30px}
