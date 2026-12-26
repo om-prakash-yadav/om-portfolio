@@ -41,6 +41,15 @@ export const experience = [
 
 export type Category = "AI & Cloud" | "Full-stack" | "Mobile" | "Open source";
 export type Project = { title: string; category: Category; subtitle: string; description: string; images: string[]; stack: string[]; mobile?: boolean; github?: string; live?: string; liveLabel?: string; tone: string };
+const devAssets = "https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/docs/images/";
+export const devclip: Project = {
+  title: "DevClip", subtitle: "Windows 10 & 11 · Desktop productivity", category: "Open source",
+  description: "I built a desktop bar that keeps recent clips a click away. A Rust backend stores searchable history in SQLite. The app previews a clip and checks the destination before pasting. Optional AI actions can rewrite selected text or explain a screen region you choose to share.",
+  images: ["hero","hover","palette","ai-actions","ask-screen","secret-guard"].map(name => devAssets + name + ".png"),
+  stack: ["Tauri 2","Rust","React","TypeScript","SQLite"],
+  live: "https://devclip-two.vercel.app/", liveLabel: "Interactive tour",
+  github: "https://github.com/om-prakash-yadav/devclip", tone:"blue"
+};
 export const projects: Project[] = [
   { title: "AI CloudOps", category: "AI & Cloud", subtitle: "Tessell · Desktop application", description: "An AI-powered AWS and Azure cloud operations desktop app. I owned onboarding and profile discovery, the Cloud Estate browser and interactive network topology, OAuth integrations, and step-by-step runbook execution. Users can ask questions against live and synced cloud resources.", images: ["/cloudops/topology.webp", "/cloudops/estate.webp", "/cloudops/home.webp", "/cloudops/resources.webp", "/cloudops/chat.webp"], stack: ["React", "TypeScript", "Tauri", "Rust", "Python", "AWS"], tone: "aqua" },
   { title: "Henry Schein GEP", category: "Full-stack", subtitle: "Deloitte USI · Enterprise healthcare", description: "Built and optimized full-stack modules for the healthcare suite, including JWT-secured REST APIs and reusable React components. Improvements helped cut load times by 25% and new-developer onboarding time by 40%. Recognized with Applause and Spot Awards.", images: ["/henry-schein.png"], stack: ["React", "Redux", "Node.js", "Express", "JWT"], tone: "blue" },

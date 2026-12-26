@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Award, BrainCircuit, Cloud, Code2, Download, Github, GraduationCap, Layers3, Linkedin, Mail, MapPin, Menu, Smartphone, X } from "lucide-react";
-import { experience, profile, projects, skills, type Category, type Project } from "./content";
+import { devclip, experience, profile, projects, skills, type Category, type Project } from "./content";
 
 const OrbitScene = dynamic(() => import("./OrbitScene"), { ssr: false, loading: () => <div className="orbit-host"><div className="orb-fallback"><i/><i/><i/><b/></div></div> });
 const categories: ("All" | Category)[] = ["All", "AI & Cloud", "Full-stack", "Mobile", "Open source"];
@@ -16,6 +16,37 @@ function Tags({ items }: { items: string[] }) {
 
 function External({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
+const samples = [
+  ["Code", "const clips = await history.search(query);"],
+  ["Link", "https://devclip-two.vercel.app/"],
+  ["Text", "Ship the Windows build and update the release notes."]
+];
+
+function ClipDemo({open}: {open: () => void}) {
+  const [active, setActive] = useState(0);
+  const [value,setValue] = useState(samples[0][1]);
+  return <article id="devclip" className="dev-show">
+    <div className="dev-info">
+      <p className="eyebrow">Featured project · Windows 10 & 11</p>
+      <h3><img src="https://raw.githubusercontent.com/om-prakash-yadav/devclip/main/src-tauri/icons/128x128.png" alt="" width="50" height="50"/> DevClip</h3>
+      <h4>Copy three things. Paste any one.</h4>
+      <p>I built a Windows desktop bar that puts your last three clips within reach. Search older clips locally, rewrite selected text, or ask AI about a screen region you choose to share.</p>
+      <Tags items={devclip.stack}/>
+      <div className="actions"><External href={devclip.live!} className="button primary">Try the full tour <ArrowUpRight size={16}/></External><External href={devclip.github!} className="button secondary"><Github size={17}/> Source</External></div>
+      <button className="text-link" onClick={open}>See 6 app screenshots <ArrowUpRight size={16}/></button>
+    </div>
+    <div className="sandbox">
+      <div className="desk"><div className="desk-head"><span>DevClip</span>Quick paste demo</div>
+        <p>Pick a clip to paste into the editor.</p>
+        <div className="clipbar">{samples.map(([label,content],i)=><button key={label} aria-pressed={active===i} onClick={()=>{setActive(i);setValue(content)}}><b>{label}</b><span>{content}</span></button>)}</div>
+        <label htmlFor="sample-note">Scratchpad</label>
+        <textarea id="sample-note" spellCheck={false} value={value} onChange={e=>{setActive(-1);setValue(e.target.value)}}/>
+        <div className="desk-foot"><span>Sample data only · No clipboard access</span><button onClick={()=>{setActive(-1);setValue("")}}>Clear</button></div>
+      </div>
+    </div>
+  </article>;
 }
 
 function ProjectGallery({ project, onClose }: { project: Project | null; onClose: () => void }) {
@@ -78,24 +109,23 @@ export function Portfolio() {
       <section id="home" className="hero wrap">
         <div className="hero-copy">
           <div className="availability"><span/> Available for new opportunities</div>
-          <h1>Building software<br/>that <em>thinks<span>.</span></em></h1>
-          <p className="hero-name">I'm Om Prakash Yadav.</p>
-          <p className="hero-description">Software & AI engineer building agentic systems, cloud-native applications, and intuitive interfaces that make complex technology useful.</p>
-          <div className="actions"><a href="#projects" className="button primary">Explore my work <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
+          <h1>Om Prakash<br/><em>Yadav<span>.</span></em></h1>
+          <p className="hero-name">Software & AI Engineer</p>
+          <p className="hero-description">I build tools for developers, from AI runbooks across 28 AWS services at Tessell to DevClip, my open-source Windows clipboard manager.</p>
+          <div className="actions"><a href="#devclip" className="button primary">Try DevClip <ArrowDown size={18}/></a><a href={profile.resume} className="button secondary" download="Om_Prakash_Yadav_Resume.pdf"><Download size={17}/> Resume</a></div>
           <div className="hero-social"><span><MapPin size={16}/> Bengaluru, India</span><External href={profile.github}><Github size={19}/><span className="sr-only">GitHub</span></External><External href={profile.linkedin}><Linkedin size={19}/><span className="sr-only">LinkedIn</span></External></div>
         </div>
         <div className="hero-art">
-          <div className="art-grid"/><span className="art-label top-left">AI / CLOUD / PRODUCT</span>
           <OrbitScene/>
-          <div className="art-legend"><span><i/> AI agents</span><span><i/> Cloud systems</span><span><i/> Product engineering</span></div>
-          <span className="art-foot">Interactive 3D network</span>
         </div>
       </section>
       <section className="wrap proof" aria-label="Career highlights">
         <div><strong>2+<span> yrs</span></strong><p>Professional experience</p></div><div><strong>28</strong><p>AWS services at Tessell</p></div><div><strong>25<span>%</span></strong><p>Load-time reduction at Deloitte</p></div><div><strong>2</strong><p>Deloitte delivery awards</p></div>
       </section>
       <section id="projects" className="wrap section">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Ideas into reality<span>.</span></h2></div><p>Production products, open-source tools and personal projects — across AI, cloud, web and mobile.</p></div>
+        <div className="section-heading"><div><h2>Selected projects<span>.</span></h2></div><p>Production products, open-source tools and personal projects — across AI, cloud, web and mobile.</p></div>
+        <ClipDemo open={()=>setSelected(devclip)}/>
+        <h3 className="more-projects">More projects</h3>
         <div className="filters" aria-label="Filter projects">{categories.map(cat => <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>)}</div>
         <div className="project-grid">{shown.map((project) => <article key={project.title} className="project-card">
           <button className={"project-visual " + project.tone + (project.mobile ? " mobile" : "")} onClick={() => setSelected(project)} aria-label={"View " + project.title + " project details"}>
@@ -106,18 +136,18 @@ export function Portfolio() {
         <External href={profile.github} className="button secondary all-work"><Github size={18}/> More on GitHub <ArrowUpRight size={16}/></External>
       </section>
       <section id="experience" className="wrap section">
-        <div className="section-heading"><div><p className="eyebrow">Career journey</p><h2>Where I've built<span>.</span></h2></div><p>Real product ownership, measurable improvements and collaboration across teams.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Career journey</p><h2>Experience<span>.</span></h2></div><p>Real product ownership, measurable improvements and collaboration across teams.</p></div>
         <div className="timeline">{experience.map((item) => <article key={item.company} className="timeline-item">
           <div className="timeline-meta"><p className="eyebrow">{item.dates}</p><p>{item.location}</p></div>
           <div className="timeline-content"><h3>{item.company}</h3><h4>{item.role}</h4><p className="timeline-summary">{item.summary}</p><details><summary>What I delivered <span>+</span></summary><ul>{item.highlights.map(h => <li key={h}>{h}</li>)}</ul></details><Tags items={item.stack}/></div>
         </article>)}</div>
       </section>
       <section id="skills" className="wrap section">
-        <div className="section-heading"><div><p className="eyebrow">Technical toolkit</p><h2>Built with intention<span>.</span></h2></div><p>Tools and technologies I work with across the product lifecycle.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Technical toolkit</p><h2>Skills<span>.</span></h2></div><p>Tools and technologies I work with across the product lifecycle.</p></div>
         <div className="skills-grid">{skills.map((group, i) => { const Icon = skillIcons[i]; return <article className="skill-card" key={group.title}><Icon size={25}/><h3>{group.title}</h3><p>{group.note}</p><Tags items={group.items}/></article>; })}</div>
       </section>
       <section id="about" className="wrap section">
-        <div className="section-heading"><div><p className="eyebrow">Beyond the code</p><h2>Always curious<span>.</span></h2></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Beyond the code</p><h2>About me<span>.</span></h2></div></div>
         <div className="about-grid"><article className="about-card"><img src="/om.jpg" alt="Om Prakash Yadav" loading="lazy"/><div><h3>Engineer by training.<br/>Builder by choice.</h3><p>I graduated from NIT Durgapur in Mechanical Engineering and pursued a career in software development. I enjoy solving ambiguous problems, building maintainable systems, and turning powerful technology into products people can use.</p></div></article>
         <div className="about-extra"><article><GraduationCap/><div><h3>NIT Durgapur</h3><p>B.Tech, Mechanical Engineering · 2024</p><p>Web Development Head, ISTE student chapter · 2021–2023</p><details className="education-details"><summary>Earlier education</summary><p>Jawahar Navodaya Vidyalaya, Purulia · CBSE Class 12 (2020): 90.8% · Class 10 (2018): 9.8 CGPA</p></details></div></article><article><Award/><div><h3>Recognition</h3><p>Applause Award & Spot Award, Deloitte USI</p><p>Tessell hackathon: #1 Most Ships to Production, 3rd overall</p></div></article></div></div>
       </section>
