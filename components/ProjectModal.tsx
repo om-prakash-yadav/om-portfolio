@@ -7,12 +7,12 @@ const names:Record<string,string>={
   ts:"TypeScript",nodejs:"Node.js",jwt:"JWT",mongodb:"MongoDB",api:"REST APIs"
 };
 
-export default function ProjectModal({title,description,techStack,images,thumbnail,github,live,onClose}:
+export default function ProjectModal({title,description,techStack,images,videos,captions,thumbnail,github,live,onClose}:
   ShowcaseProject & {onClose:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
   const [index,setIndex]=useState(0);
   const [error,setError]=useState(false);
-  const slides=images?.length?images:[thumbnail];
+  const slides=videos??(images?.length?images:thumbnail?[thumbnail]:[]);
   const step=(delta:number)=>{
     setError(false);
     setIndex(i=>(i+delta+slides.length)%slides.length);
@@ -33,13 +33,13 @@ export default function ProjectModal({title,description,techStack,images,thumbna
         <h2 id="project-title">{title}</h2>
         <button aria-label="Close project" onClick={onClose}><X/></button>
       </div>
-      <div className="slide">
-        {error?<p>Screenshot unavailable</p>:<img key={index} src={slides[index]} alt={title+" screenshot "+(index+1)} onError={()=>setError(true)}/>}
-      </div>
+      {slides.length>0&&<div className="slide">
+        {videos?<video controls muted playsInline autoPlay key={index} aria-label={captions?.[index]} src={slides[index]}/>:error?<p>Screenshot unavailable</p>:<img key={index} src={slides[index]} alt={title+" screenshot "+(index+1)} onError={()=>setError(true)}/>}
+      </div>}
       {slides.length>1&&<div className="paging">
-        <button aria-label="Previous screenshot" onClick={()=>step(-1)}><ArrowLeft/></button>
-        <small aria-live="polite">{index+1} / {slides.length}</small>
-        <button aria-label="Next screenshot" onClick={()=>step(1)}><ArrowRight/></button>
+        <button aria-label="Previous slide" onClick={()=>step(-1)}><ArrowLeft/></button>
+        <small aria-live="polite">{captions?.[index]} {index+1} / {slides.length}</small>
+        <button aria-label="Next slide" onClick={()=>step(1)}><ArrowRight/></button>
       </div>}
       <p>{description}</p>
       <div className="tools">{techStack.map(t=><span key={t}>{names[t]??t[0].toUpperCase()+t.slice(1)}</span>)}</div>

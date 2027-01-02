@@ -2,7 +2,7 @@ const experiences = [
   {
     role: "Member of Technical Staff 2",
     company: "Tessell",
-    duration: "Mar 2026 – Present",
+    duration: "Mar 2026 – Sep 2026",
     location: "Bangalore, India",
     logo: "/tessell.svg",
     logoBg: "bg-[#0b1026] border-[#0b1026]",

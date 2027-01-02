@@ -56,7 +56,7 @@ export default function HomePage(){
         <div className="intro">
           <div className="eyebrow"><i/> Full-Stack AI Engineer</div>
           <h1>Om Prakash<br/><em>Yadav</em><span>.</span></h1>
-          <p>I build AI agents at <strong>Tessell</strong> that help engineers investigate cloud incidents and safely run fixes.</p>
+          <p>I build full-stack AI applications. At <strong>Tessell</strong>, I built agents that help engineers investigate cloud incidents and review fixes.</p>
           <div className="actions">
             <a href="#projects">Explore projects <ArrowDown size={18}/></a>
             <a href="/resume.pdf" download="Om-Prakash-Yadav.pdf">Download CV <Download size={17}/></a>

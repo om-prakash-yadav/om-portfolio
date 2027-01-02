@@ -12,6 +12,8 @@ export interface ShowcaseProject {
   description: string;
   thumbnail: string;
   images?: string[];
+  videos?: string[];
+  captions?: string[];
   techStack: string[];
   gradient: string;
   isMobileApp?: boolean;

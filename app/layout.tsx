@@ -5,8 +5,9 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  openGraph: { title: "Om Prakash Yadav | Full-Stack AI Engineer", description: "AI, cloud operations and full-stack engineering.", type: "website" },
   title: "Om Prakash Yadav — Full-Stack AI Engineer",
-  description: "Selected work by Om Prakash Yadav, MTS 2 at Tessell. AI agents, cloud operations and full-stack applications built with React, TypeScript, Python and Rust."
+  description: "Selected work by Om Prakash Yadav. AI agents, cloud operations and full-stack applications built with React, TypeScript, Python and Rust."
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {

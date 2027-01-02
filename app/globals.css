@@ -242,3 +242,4 @@ article p,.tools,.resources{margin-top:18px}
   .talk{gap:4px}
   .brand{font-size:15px}
 }
+.preview video,.slide video{width:100%;height:100%;min-height:0;object-fit:contain}.preview strong{font-size:2rem}

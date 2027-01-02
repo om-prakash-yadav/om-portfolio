@@ -1,3 +1,4 @@
+import {projects as catalog} from "../portfolio/content";
 import { ArrowUpRight, Shield } from "lucide-react";
 import React, { JSX, useState } from "react";
 import { type ShowcaseProject } from "../ProjectShowcase";
@@ -146,7 +147,11 @@ const projects: Project[] = [
   },
 ];
 
-const selectedWork=[projects[0],projects[6],...projects.slice(1,6)];
+const additional:Project[]=catalog
+  .filter(p=>["DockMind","DevClip","Cube","Rook’s Move","ResuMake"].includes(p.title))
+  .map(p=>({...p,category:p.subtitle,techStack:p.stack,gradient:p.tone,
+    thumbnail:p.images[0]??"",summary:p.summary??"Check delivery notes against purchase orders with offline capture and human review."}));
+const selectedWork=[projects[0],projects[6],projects[1],projects[2],...additional,...projects.slice(3,6)];
 
 export function Projects(){
   const [selected,setSelected]=useState<Project|null>(null);
@@ -154,17 +159,17 @@ export function Projects(){
   return <section className="wrap" id="projects">
     <div className="eyebrow">01 / Portfolio</div>
     <h2>Selected <em>work</em></h2>
-    <div className="gallery" id="work-grid">{selectedWork.slice(0,expanded?7:4).map(p=>
+    <div className="gallery" id="work-grid">{selectedWork.slice(0,expanded?selectedWork.length:4).map(p=>
       <button key={p.title} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
         <div className="preview">
-          <img loading="lazy" src={p.thumbnail} alt="" onError={e=>{e.currentTarget.hidden=true}}/>
+          {p.videos?<video muted playsInline preload="metadata" src={p.videos[0]+"#t=1.5"}/>:!p.thumbnail?<strong>{p.title}</strong>:<img loading="lazy" src={p.thumbnail} alt="" onError={e=>{e.currentTarget.hidden=true}}/>}
         </div>
         <small>{p.category}</small>
         <h3>{p.title}<ArrowUpRight size={20}/></h3>
         <p>{p.summary}</p>
       </button>)}</div>
     <button className="expand" aria-expanded={expanded} aria-controls="work-grid" onClick={()=>setExpanded(!expanded)}>
-      {expanded?"Show fewer projects":"Show all 7 projects"} <span>{expanded?"−":"+"}</span>
+      {expanded?"Show fewer projects":`Show all ${selectedWork.length} projects`} <span>{expanded?"−":"+"}</span>
     </button>
     {selected&&<ProjectModal {...selected} onClose={()=>setSelected(null)}/>}
   </section>
