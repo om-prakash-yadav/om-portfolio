@@ -19,9 +19,9 @@ export default function Portrait(){
       const frame=Math.round(progress*95);
       if(requested===frame)return;
       requested=frame;
-      // Follow the leftward movement in the last second of this clip.
-      const drift=clamp((frame-68)/27);
-      movie.style.setProperty("--drift",String(drift*drift*(3-2*drift)));
+      // Follow the turn, then ease back as the subject returns to center.
+      const drift=clamp(Math.min((frame-30)/20,(78-frame)/28));
+      movie.style.setProperty("--drift",String(.62*drift*drift*(3-2*drift)));
       movie.currentTime=frame/24;
     }
 
@@ -68,6 +68,6 @@ export default function Portrait(){
 
   return <div className="film" aria-hidden>
       <video ref={video} muted playsInline preload="auto" disablePictureInPicture
-        src="/portrait-scroll.mp4?v=3fee0813" onError={e=>e.currentTarget.hidden=true}/>
+        src="/portrait-scroll.mp4?v=bf7bd28a" onError={e=>e.currentTarget.hidden=true}/>
   </div>;
 }
